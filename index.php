@@ -47,6 +47,10 @@ switch ($page) {
     case 'destinations':
         include __DIR__ . '/views/destinations.php';
         break;
+    case 'destination':
+    case 'destination-detail':
+        include __DIR__ . '/views/destination.detail.php';
+        break;
     case 'packages':
         include __DIR__ . '/views/packages.php';
         break;

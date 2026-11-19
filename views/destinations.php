@@ -549,7 +549,7 @@ if ($selectedArea !== '') {
                       <?= (int) ($dest['tour_count'] ?? 0) ?> Tour<?= ((int) ($dest['tour_count'] ?? 0)) !== 1 ? 's' : '' ?> Available
                     </span>
 
-                    <a href="/packages?keyword=<?= urlencode($dest['name']) ?>" class="btn-dest-explore">
+                    <a href="/destination?slug=<?= urlencode($dest['name']) ?>" class="btn-dest-explore">
                       Explore Tours &rarr;
                     </a>
                   </div>
