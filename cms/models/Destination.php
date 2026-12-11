@@ -12,7 +12,39 @@ class Destination extends Model
         'description',
         'image_thumbnail',
         'location_map',
+        'hero_title',
+        'hero_subtitle',
+        'hero_image',
+        'guide_overview',
+        'fast_facts',
+        'attractions',
     ];
+
+    /**
+     * Ensure Travel Guide columns exist on destinations table.
+     */
+    public static function ensureGuideColumns(PDO $pdo): void
+    {
+        $columnsToAdd = [
+            'hero_title'     => 'VARCHAR(255) DEFAULT NULL AFTER location_map',
+            'hero_subtitle'  => 'TEXT DEFAULT NULL AFTER hero_title',
+            'hero_image'     => 'VARCHAR(255) DEFAULT NULL AFTER hero_subtitle',
+            'guide_overview' => 'LONGTEXT DEFAULT NULL AFTER hero_image',
+            'fast_facts'     => 'LONGTEXT DEFAULT NULL AFTER guide_overview',
+            'attractions'    => 'LONGTEXT DEFAULT NULL AFTER fast_facts',
+        ];
+
+        try {
+            $existing = $pdo->query('SHOW COLUMNS FROM destinations')->fetchAll(PDO::FETCH_COLUMN);
+            foreach ($columnsToAdd as $col => $definition) {
+                if (!in_array($col, $existing, true)) {
+                    $pdo->exec("ALTER TABLE destinations ADD COLUMN {$col} {$definition}");
+                }
+            }
+        } catch (Throwable $e) {
+            // Ignore if table does not exist yet or insufficient privileges
+        }
+    }
 
     public function findBySlug(string $slug): array|false
     {

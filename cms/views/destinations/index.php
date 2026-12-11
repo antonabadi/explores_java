@@ -1,5 +1,7 @@
 <?php
+require_once __DIR__ . '/../../models/Destination.php';
 $pdo    = db();
+Destination::ensureGuideColumns($pdo);
 $action = $_POST['action'] ?? $_GET['action'] ?? '';
 
 // Referensi data untuk multi-select
@@ -259,6 +261,10 @@ if (isset($_GET['edit'])) {
                                 <td><?= formatDate($d['created_at']) ?></td>
                                 <td class="text-center">
                                     <div class="btn-group">
+                                        <a href="dashboard.php?page=destination_guide&id=<?= (int) $d['id'] ?>"
+                                           class="btn-icon btn-success" title="Edit Travel Guide">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                        </a>
                                         <a href="dashboard.php?page=destinations&edit=<?= (int) $d['id'] ?>"
                                            class="btn-icon btn-edit" title="Edit">
                                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>

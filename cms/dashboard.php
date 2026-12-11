@@ -109,6 +109,7 @@ if (!in_array($page, $publicPages, true) && empty($_SESSION['admin_id'])) {
 $views = [
     'dashboard'         => __DIR__ . '/views/dashboard/index.php',
     'destinations'      => __DIR__ . '/views/destinations/index.php',
+    'destination_guide' => __DIR__ . '/views/destinations/guide.php',
     'destination_areas' => __DIR__ . '/views/destinations/areas.php',
     'destination_tags'  => __DIR__ . '/views/destinations/tags.php',
     'areas'             => __DIR__ . '/views/destinations/areas.php',
@@ -144,6 +145,7 @@ if (!isset($views[$page])) {
 $pageTitles = [
     'dashboard'         => 'Dashboard',
     'destinations'      => 'Destinations',
+    'destination_guide' => 'Destination Travel Guide',
     'destination_areas' => 'Destination Areas',
     'destination_tags'  => 'Destination Tags',
     'areas'             => 'Destination Areas',

@@ -99,44 +99,89 @@ if (!$destination) {
         ],
     ];
 } else {
-    // Populate helper fields if coming from DB
+    // Populate helper fields if coming from DB (with CMS Travel Guide overrides)
     $firstArea = !empty($areas) ? $areas[0]['name'] : 'East Java';
-    $destination['hero_title'] = $destination['name'] . ' Java Tour & Travel Guide';
+    $destination['hero_title'] = !empty($destination['hero_title'])
+        ? $destination['hero_title']
+        : ($destination['name'] . ' Java Tour & Travel Guide');
     $destination['breadcrumb'] = 'DESTINATIONS • ' . strtoupper($firstArea);
-    $destination['subtitle'] = !empty($destination['description']) 
-        ? $destination['description'] 
-        : 'Explore the natural wonders, rich heritage, and authentic experiences in ' . $destination['name'] . '.';
-    $destination['hero_image'] = !empty($destination['image_thumbnail']) ? $destination['image_thumbnail'] : 'assets/images/hero.jpg';
-    $destination['description_p1'] = $destination['description'] ?? 'Discover the incredible sights and cultural charm that make this destination special.';
-    $destination['description_p2'] = 'From adventurous nature trails to vibrant local traditions, enjoy an authentic experience curated by local travel experts.';
-    
+    $destination['subtitle'] = !empty($destination['hero_subtitle'])
+        ? $destination['hero_subtitle']
+        : (!empty($destination['description'])
+            ? $destination['description']
+            : 'Explore the natural wonders, rich heritage, and authentic experiences in ' . $destination['name'] . '.');
+    $destination['hero_image'] = !empty($destination['hero_image'])
+        ? $destination['hero_image']
+        : (!empty($destination['image_thumbnail']) ? $destination['image_thumbnail'] : 'assets/images/hero.jpg');
+
+    // Overview paragraphs from guide_overview (separated by blank lines) or fallback
+    if (!empty($destination['guide_overview'])) {
+        $paragraphs = preg_split('/\R{2,}/', trim((string) $destination['guide_overview'])) ?: [];
+        $destination['overview_paragraphs'] = array_values(array_filter(array_map('trim', $paragraphs)));
+    } else {
+        $destination['overview_paragraphs'] = [
+            $destination['description'] ?? 'Discover the incredible sights and cultural charm that make this destination special.',
+            'From adventurous nature trails to vibrant local traditions, enjoy an authentic experience curated by local travel experts.',
+        ];
+    }
+
+    // Fast Facts from CMS JSON or fallback
+    $decodedFacts = !empty($destination['fast_facts'])
+        ? json_decode((string) $destination['fast_facts'], true)
+        : null;
+    $factsData = is_array($decodedFacts) ? $decodedFacts : [];
+
     $destination['fast_facts'] = [
-        ['icon' => '📍', 'label' => 'Region', 'value' => $firstArea . ', Indonesia'],
-        ['icon' => '🌋', 'label' => 'Top Highlight', 'value' => $destination['name'] . ' Natural Wonder'],
-        ['icon' => '🚗', 'label' => 'Transit Hub', 'value' => 'Major Railway & Highway Hub'],
-        ['icon' => '☀️', 'label' => 'Best Time', 'value' => 'May – October (Dry Season)'],
+        [
+            'icon'  => '📍',
+            'label' => 'Region',
+            'value' => !empty($factsData['region']) ? $factsData['region'] : ($firstArea . ', Indonesia'),
+        ],
+        [
+            'icon'  => '🌋',
+            'label' => 'Top Highlight',
+            'value' => !empty($factsData['top_highlight']) ? $factsData['top_highlight'] : ($destination['name'] . ' Natural Wonder'),
+        ],
+        [
+            'icon'  => '🚗',
+            'label' => 'Transit Hub',
+            'value' => !empty($factsData['transit_hub']) ? $factsData['transit_hub'] : 'Major Railway & Highway Hub',
+        ],
+        [
+            'icon'  => '☀️',
+            'label' => 'Best Time',
+            'value' => !empty($factsData['best_time']) ? $factsData['best_time'] : 'May – October (Dry Season)',
+        ],
     ];
 
-    $destination['attractions'] = [
-        [
-            'badge' => 'Volcano',
-            'title' => 'Kawah Ijen Crater',
-            'description' => 'Famous for electric blue sulfur flames & acidic lake.',
-            'image' => 'assets/images/bromo.jpg',
-        ],
-        [
-            'badge' => 'Nature & Wildlife',
-            'title' => 'Baluran National Park',
-            'description' => 'Known as the "Little Africa of Java" (Bekol Savanna).',
-            'image' => 'assets/images/hills.jpg',
-        ],
-        [
-            'badge' => 'Beach & Conservation',
-            'title' => 'Sukamade Turtle Beach',
-            'description' => 'Sea turtle nesting site located deep inside Meru Betiri.',
-            'image' => 'assets/images/hero.jpg',
-        ],
-    ];
+    // Top Attractions from CMS JSON or fallback
+    $decodedAttractions = !empty($destination['attractions'])
+        ? json_decode((string) $destination['attractions'], true)
+        : null;
+    if (is_array($decodedAttractions) && !empty($decodedAttractions)) {
+        $destination['attractions'] = $decodedAttractions;
+    } else {
+        $destination['attractions'] = [
+            [
+                'badge' => 'Volcano',
+                'title' => 'Kawah Ijen Crater',
+                'description' => 'Famous for electric blue sulfur flames & acidic lake.',
+                'image' => 'assets/images/bromo.jpg',
+            ],
+            [
+                'badge' => 'Nature & Wildlife',
+                'title' => 'Baluran National Park',
+                'description' => 'Known as the "Little Africa of Java" (Bekol Savanna).',
+                'image' => 'assets/images/hills.jpg',
+            ],
+            [
+                'badge' => 'Beach & Conservation',
+                'title' => 'Sukamade Turtle Beach',
+                'description' => 'Sea turtle nesting site located deep inside Meru Betiri.',
+                'image' => 'assets/images/hero.jpg',
+            ],
+        ];
+    }
 }
 
 // Fallback tours if database returns none
@@ -235,9 +280,15 @@ if (!str_starts_with($heroBg, 'http://') && !str_starts_with($heroBg, 'https://'
       <div class="dest-overview-narrative">
         <h2 class="dest-section-title">Why Visit <?= esc($destination['name']) ?>?</h2>
         <div class="dest-overview-text">
-          <p><?= esc($destination['description_p1'] ?? '') ?></p>
-          <?php if (!empty($destination['description_p2'])): ?>
-            <p><?= esc($destination['description_p2']) ?></p>
+          <?php if (!empty($destination['overview_paragraphs'])): ?>
+            <?php foreach ($destination['overview_paragraphs'] as $paragraph): ?>
+              <p><?= esc($paragraph) ?></p>
+            <?php endforeach; ?>
+          <?php else: ?>
+            <p><?= esc($destination['description_p1'] ?? '') ?></p>
+            <?php if (!empty($destination['description_p2'])): ?>
+              <p><?= esc($destination['description_p2']) ?></p>
+            <?php endif; ?>
           <?php endif; ?>
         </div>
       </div>
@@ -248,7 +299,7 @@ if (!str_starts_with($heroBg, 'http://') && !str_starts_with($heroBg, 'https://'
           <h3 class="dest-fast-facts-title"><?= esc($destination['name']) ?> Fast Facts</h3>
           <ul class="dest-fast-facts-list">
             <?php foreach (($destination['fast_facts'] ?? []) as $fact): ?>
-              <li class="dest-fast-fact-item">
+              <li class="dest-fact-item">
                 <span class="dest-fact-icon"><?= $fact['icon'] ?></span>
                 <div class="dest-fact-content">
                   <span class="dest-fact-label"><?= esc($fact['label']) ?>:</span>
