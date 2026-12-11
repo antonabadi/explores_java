@@ -55,50 +55,12 @@ try {
     }
 } catch (Throwable $e) {
     // Graceful fallback to default guide
-    $destination = null;
+    // $destination = null;
+  $erro = 'error';
 }
 
 // 2. Default / Fallback Data (Faithfully matching detail-destinasi.jpeg: Banyuwangi)
-if (!$destination) {
-    $destination = [
-        'id' => 99,
-        'name' => 'Banyuwangi',
-        'slug' => 'banyuwangi',
-        'hero_title' => 'Banyuwangi Java Tour & Travel Guide',
-        'region_label' => 'East Java',
-        'breadcrumb' => 'DESTINATIONS • EAST JAVA',
-        'subtitle' => 'Discover the Sunrise of Java: Home to the world-famous Ijen blue flames, pristine national parks, and untouched beaches.',
-        'hero_image' => 'assets/images/hero.jpg',
-        'description_p1' => 'Located at the easternmost tip of Java island, Banyuwangi is the ultimate gateway for adventure seekers. Known as "The Sunrise of Java," it boasts diverse landscapes ranging from active volcano craters with rare turquoise acid lakes to African-like savannas at Baluran National Park.',
-        'description_p2' => 'Whether you\'re embarking on a midnight trek to see the electric blue flames of Mount Ijen or taking a scenic coastal drive before crossing to Bali, Banyuwangi delivers an unforgettable authentic Javanese experience.',
-        'fast_facts' => [
-            ['icon' => '📍', 'label' => 'Region', 'value' => 'East Java, Indonesia'],
-            ['icon' => '🌋', 'label' => 'Top Highlight', 'value' => 'Kawah Ijen Blue Flame'],
-            ['icon' => '🚗', 'label' => 'Transit Hub', 'value' => 'Ketapang Ferry Terminal (to Bali)'],
-            ['icon' => '☀️', 'label' => 'Best Time', 'value' => 'May – October (Dry Season)'],
-        ],
-        'attractions' => [
-            [
-                'badge' => 'Volcano',
-                'title' => 'Kawah Ijen Crater',
-                'description' => 'Famous for electric blue sulfur flames & acidic lake.',
-                'image' => 'assets/images/bromo.jpg',
-            ],
-            [
-                'badge' => 'Nature & Wildlife',
-                'title' => 'Baluran National Park',
-                'description' => 'Known as the "Little Africa of Java" (Bekol Savanna).',
-                'image' => 'assets/images/hills.jpg',
-            ],
-            [
-                'badge' => 'Beach & Conservation',
-                'title' => 'Sukamade Turtle Beach',
-                'description' => 'Sea turtle nesting site located deep inside Meru Betiri.',
-                'image' => 'assets/images/hero.jpg',
-            ],
-        ],
-    ];
-} else {
+{
     // Populate helper fields if coming from DB (with CMS Travel Guide overrides)
     $firstArea = !empty($areas) ? $areas[0]['name'] : 'East Java';
     $destination['hero_title'] = !empty($destination['hero_title'])
@@ -120,8 +82,8 @@ if (!$destination) {
         $destination['overview_paragraphs'] = array_values(array_filter(array_map('trim', $paragraphs)));
     } else {
         $destination['overview_paragraphs'] = [
-            $destination['description'] ?? 'Discover the incredible sights and cultural charm that make this destination special.',
-            'From adventurous nature trails to vibrant local traditions, enjoy an authentic experience curated by local travel experts.',
+            $destination['description'] ?? 'No Data',
+            'No Data',
         ];
     }
 
@@ -133,24 +95,9 @@ if (!$destination) {
 
     $destination['fast_facts'] = [
         [
-            'icon'  => '📍',
-            'label' => 'Region',
-            'value' => !empty($factsData['region']) ? $factsData['region'] : ($firstArea . ', Indonesia'),
-        ],
-        [
-            'icon'  => '🌋',
-            'label' => 'Top Highlight',
-            'value' => !empty($factsData['top_highlight']) ? $factsData['top_highlight'] : ($destination['name'] . ' Natural Wonder'),
-        ],
-        [
-            'icon'  => '🚗',
-            'label' => 'Transit Hub',
-            'value' => !empty($factsData['transit_hub']) ? $factsData['transit_hub'] : 'Major Railway & Highway Hub',
-        ],
-        [
-            'icon'  => '☀️',
-            'label' => 'Best Time',
-            'value' => !empty($factsData['best_time']) ? $factsData['best_time'] : 'May – October (Dry Season)',
+            'icon'  => '',
+            'label' => '',
+            'value' => 'No Data',
         ],
     ];
 
@@ -163,22 +110,10 @@ if (!$destination) {
     } else {
         $destination['attractions'] = [
             [
-                'badge' => 'Volcano',
-                'title' => 'Kawah Ijen Crater',
-                'description' => 'Famous for electric blue sulfur flames & acidic lake.',
+                'badge' => '',
+                'title' => 'No Data',
+                'description' => 'No Data',
                 'image' => 'assets/images/bromo.jpg',
-            ],
-            [
-                'badge' => 'Nature & Wildlife',
-                'title' => 'Baluran National Park',
-                'description' => 'Known as the "Little Africa of Java" (Bekol Savanna).',
-                'image' => 'assets/images/hills.jpg',
-            ],
-            [
-                'badge' => 'Beach & Conservation',
-                'title' => 'Sukamade Turtle Beach',
-                'description' => 'Sea turtle nesting site located deep inside Meru Betiri.',
-                'image' => 'assets/images/hero.jpg',
             ],
         ];
     }
@@ -188,25 +123,14 @@ if (!$destination) {
 if (empty($relatedTours)) {
     $relatedTours = [
         [
-            'id' => 101,
-            'title' => '2D1N Midnight Kawah Ijen & Baluran Savanna Tour',
-            'duration' => '2 Days 1 Night',
-            'badge' => 'Popular',
-            'badge_type' => 'popular',
-            'description' => 'Complete short trip covering midnight blue flame trekking at Ijen and a morning safari drive across Baluran Savanna.',
-            'price_label' => 'Starting from',
-            'price_value' => 'Custom Quote',
-            'link' => '/packages',
-        ],
-        [
-            'id' => 102,
-            'title' => '6D5N Yogyakarta to Bromo & Banyuwangi Overland Tour',
-            'duration' => '6 Days 5 Nights',
-            'badge' => 'Overland Java',
-            'badge_type' => 'overland',
-            'description' => 'The iconic Java overland route starting from Keraton Yogyakarta, visiting Prambanan, Bromo sunrise, and ending at Ketapang / Bali.',
-            'price_label' => 'Starting from',
-            'price_value' => 'Custom Quote',
+            'id' => 9999,
+            'title' => 'No Data',
+            'duration' => '',
+            'badge' => '',
+            'badge_type' => '',
+            'description' => '',
+            'price_label' => '',
+            'price_value' => '',
             'link' => '/packages',
         ],
     ];
@@ -216,25 +140,11 @@ if (empty($relatedTours)) {
 if (empty($relatedBlogs)) {
     $relatedBlogs = [
         [
-            'category_name' => 'Trekking Guide',
-            'title' => 'How to Prepare for Mount Ijen Midnight Trek: Gas Masks & Gear Tips',
-            'excerpt' => 'Essential advice on what to pack, temperature expectations, and health prerequisites for climbing Kawah Ijen crater.',
-            'reading_time' => 5,
-            'slug' => 'how-to-prepare-for-mount-ijen-midnight-trek',
-        ],
-        [
-            'category_name' => 'Logistics & Route',
-            'title' => 'How to Cross from Banyuwangi (Ketapang) to Bali (Gilimanuk) Ferry Terminal',
-            'excerpt' => 'A step-by-step transport guide for international tourists continuing their Java overland trip into Bali.',
-            'reading_time' => 4,
-            'slug' => 'how-to-cross-from-banyuwangi-to-bali-ferry-terminal',
-        ],
-        [
-            'category_name' => 'Culture & Food',
-            'title' => 'Top Culinary Spots in Banyuwangi: Nasi Tempong & Osing Heritage Dishes',
-            'excerpt' => 'Explore the unique spicy flavors of traditional Osing tribe cuisine after a long trekking day.',
-            'reading_time' => 3,
-            'slug' => 'top-culinary-spots-in-banyuwangi',
+            'category_name' => 'No Data',
+            'title' => 'No Data',
+            'excerpt' => 'No data',
+            'reading_time' => 1,
+            'slug' => 'no-data',
         ],
     ];
 }
