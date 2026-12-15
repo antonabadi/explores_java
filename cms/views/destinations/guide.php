@@ -273,7 +273,7 @@ $heroPreview = guidePreviewSrc($destination['hero_image'] ?: $destination['image
             <div class="card-header-row">
                 <div>
                     <h2 class="card-title" style="margin-bottom: 0.25rem;">2. Why Visit <?= e($destination['name']) ?>? (Overview Narrative)</h2>
-                    <p class="text-muted text-sm">Separate paragraphs with a blank line. If left empty, the general destination description will be used.</p>
+                    <p class="text-muted text-sm">Supports HTML formatting (like Blog Content) or plain paragraphs separated by a blank line. If left empty, the general destination description will be used.</p>
                 </div>
             </div>
 

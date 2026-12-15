@@ -76,15 +76,20 @@ try {
         ? $destination['hero_image']
         : (!empty($destination['image_thumbnail']) ? $destination['image_thumbnail'] : 'assets/images/hero.jpg');
 
-    // Overview paragraphs from guide_overview (separated by blank lines) or fallback
-    if (!empty($destination['guide_overview'])) {
-        $paragraphs = preg_split('/\R{2,}/', trim((string) $destination['guide_overview'])) ?: [];
+    // Overview narrative from guide_overview (supports HTML like blog_content, or plain-text paragraphs) or fallback
+    $rawGuideOverview = trim((string) ($destination['guide_overview'] ?? ''));
+    $destination['guide_overview_is_html'] = $rawGuideOverview !== '' && strip_tags($rawGuideOverview) !== $rawGuideOverview;
+
+    if ($rawGuideOverview !== '' && !$destination['guide_overview_is_html']) {
+        $paragraphs = preg_split('/\R{2,}/', $rawGuideOverview) ?: [];
         $destination['overview_paragraphs'] = array_values(array_filter(array_map('trim', $paragraphs)));
-    } else {
+    } elseif ($rawGuideOverview === '') {
         $destination['overview_paragraphs'] = [
             $destination['description'] ?? 'No Data',
             'No Data',
         ];
+    } else {
+        $destination['overview_paragraphs'] = [];
     }
 
     // Fast Facts from CMS JSON or fallback
@@ -190,7 +195,9 @@ if (!str_starts_with($heroBg, 'http://') && !str_starts_with($heroBg, 'https://'
       <div class="dest-overview-narrative">
         <h2 class="dest-section-title">Why Visit <?= esc($destination['name']) ?>?</h2>
         <div class="dest-overview-text">
-          <?php if (!empty($destination['overview_paragraphs'])): ?>
+          <?php if (!empty($destination['guide_overview_is_html'])): ?>
+            <?= $destination['guide_overview'] ?>
+          <?php elseif (!empty($destination['overview_paragraphs'])): ?>
             <?php foreach ($destination['overview_paragraphs'] as $paragraph): ?>
               <p><?= esc($paragraph) ?></p>
             <?php endforeach; ?>

@@ -759,6 +759,11 @@ footer{background:var(--cream);padding:70px 0 26px}
 .dest-overview-narrative .dest-section-title {
   margin-bottom: 20px;
 }
+.dest-overview-text {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: #475569;
+}
 .dest-overview-text p {
   font-size: 14.5px;
   line-height: 1.75;
@@ -767,6 +772,52 @@ footer{background:var(--cream);padding:70px 0 26px}
 }
 .dest-overview-text p:last-child {
   margin-bottom: 0;
+}
+.dest-overview-text h2,
+.dest-overview-text h3,
+.dest-overview-text h4 {
+  font-family: var(--serif);
+  color: #0f172a;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+.dest-overview-text h2 { font-size: 1.5rem; }
+.dest-overview-text h3 { font-size: 1.25rem; }
+.dest-overview-text h4 { font-size: 1.05rem; }
+.dest-overview-text ul,
+.dest-overview-text ol {
+  margin-bottom: 16px;
+  padding-left: 1.5rem;
+}
+.dest-overview-text ul { list-style: disc; }
+.dest-overview-text ol { list-style: decimal; }
+.dest-overview-text li {
+  margin-bottom: 0.45rem;
+  line-height: 1.7;
+}
+.dest-overview-text blockquote {
+  border-left: 4px solid var(--green-700);
+  background: rgba(22, 101, 52, 0.05);
+  padding: 14px 18px;
+  margin: 1.5rem 0;
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+}
+.dest-overview-text img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  margin: 1.25rem 0;
+  display: block;
+}
+.dest-overview-text a {
+  color: var(--green-700);
+  text-decoration: underline;
+  font-weight: 500;
+}
+.dest-overview-text a:hover {
+  color: var(--green-800);
 }
 .dest-fast-facts-card {
   background: #ffffff;
